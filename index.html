@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Pawfect Pet Shop NYC — premium pet supplies, grooming, and local pet services in New York. Shop food, toys, grooming & book appointments.">
+  <title>Pawfect Pet Shop NYC — Pet Supplies & Grooming</title>
+  <style>
+    :root{
+      --accent:#FF6B35;
+      --accent-2:#FF8A5B;
+      --muted:#6B7280;
+      --bg:#FAFBFB;
+      --card:#FFFFFF;
+      --radius:12px;
+      --max-width:1100px;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#ffffff 0%, #FBFBFD 100%);
+      color:#111827;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+      padding:24px 16px;
+      display:flex;
+      justify-content:center;
+      font-size:16px;
+    }
+    .container{width:100%;max-width:var(--max-width);}
+    header{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:16px;margin-bottom:28px;
+    }
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .logo{
+      width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(255,107,53,0.18);
+    }
+    nav{display:none}
+    .cta{display:flex;gap:10px}
+    .btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:600;border:none;cursor:pointer}
+    .btn-outline{background:transparent;border:2px solid rgba(17,24,39,0.06);padding:9px 12px;border-radius:10px}
+
+    /* Hero */
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin-bottom:36px;
+      background:linear-gradient(90deg, rgba(255,107,53,0.06), rgba(255,138,91,0.03));padding:28px;border-radius:var(--radius);
+    }
+    .hero-inner{display:flex;flex-direction:column;gap:18px}
+    .eyebrow{color:var(--accent);font-weight:700}
+    h1{font-size:28px;margin:0;line-height:1.05}
+    p.lead{margin:0;color:var(--muted)}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:6px}
+    .feature{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 4px 18px rgba(16,24,40,0.04);display:flex;gap:12px;align-items:center}
+    .feature .icon{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-weight:700}
+
+    /* Sections */
+    section{margin-bottom:36px}
+    .section-header{display:flex;justify-content:space-between;align-items:end;gap:12px}
+    .section-header h2{margin:0;font-size:20px}
+    .grid{display:grid;gap:16px}
+
+    /* Services */
+    .services .grid{grid-template-columns:repeat(3,1fr)}
+    .service-card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.04)}
+    .service-card h3{margin:0 0 8px 0}
+    .service-card p{margin:0;color:var(--muted)}
+
+    /* Products */
+    .products .grid{grid-template-columns:repeat(3,1fr)}
+    .product{background:linear-gradient(180deg,#fff,#fff);padding:14px;border-radius:12px;text-align:left}
+    .product .thumb{width:100%;height:160px;border-radius:10px;background:linear-gradient(180deg,#EFEFF2,#F8F8FA);display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+    .product h4{margin:10px 0 6px}
+    .product p{margin:0 0 12px;color:var(--muted)}
+    .price{font-weight:700}
+
+    /* Testimonials */
+    .testimonials .grid{grid-template-columns:1fr 1fr;align-items:start}
+    .testimonial{background:linear-gradient(180deg,#fff,#fff);padding:16px;border-radius:12px;border-left:4px solid var(--accent);}
+    .testimonial p{margin:0;color:var(--muted)}
+    .attribution{margin-top:10px;font-weight:600}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 380px;gap:20px}
+    form{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(16,24,40,0.04)}
+    label{display:block;font-size:14px;margin-bottom:6px}
+    input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(16,24,40,0.06);margin-bottom:12px}
+    button[type=submit]{width:100%;padding:12px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700}
+
+    footer{margin-top:14px;color:var(--muted);font-size:14px;text-align:center}
+
+    /* Responsive */
+    @media(min-width:768px){
+      body{padding:32px}
+      nav{display:block}
+      header{gap:24px}
+      .hero{grid-template-columns:1fr 420px}
+      h1{font-size:34px}
+      .features{grid-template-columns:repeat(4,1fr)}
+      .services .grid{grid-template-columns:repeat(3,1fr)}
+      .products .grid{grid-template-columns:repeat(3,1fr)}
+      .testimonials .grid{grid-template-columns:repeat(3,1fr)}
+      .contact{grid-template-columns:1fr 420px}
+    }
+    @media(min-width:1100px){
+      body{padding:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">PP</div>
+        <div>
+          <div style="font-weight:700">Pawfect Pet Shop</div>
+          <div style="font-size:13px;color:var(--muted)">New York • Pet Supplies & Grooming</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#services">Services</a> •
+        <a href="#products">Products</a> •
+        <a href="#testimonials">Testimonials</a> •
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn-outline" href="#products">Shop</a>
+        <a class="btn" href="#contact">Book</a>
+      </div>
+    </header>
+
+    <!-- HERO -->
+    <main class="hero" role="main" aria-labelledby="hero-heading">
+      <div class="hero-inner">
+        <div class="eyebrow">Pet shop in New York</div>
+        <h1 id="hero-heading">Your neighborhood pet haven — grooming, supplies, & care in NYC</h1>
+        <p class="lead">Pawfect Pet Shop NYC brings premium pet food, toys, grooming services and adoption support to Manhattan, Brooklyn, and beyond. Friendly staff. Vet-approved products. Local delivery available.</p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#products">Shop Best Sellers</a>
+          <a class="btn-outline" href="#services">Explore Services</a>
+        </div>
+
+        <div class="features" aria-hidden="true">
+          <div class="feature"><div class="icon">💈</div><div><strong>Full Grooming</strong><div style="color:var(--muted)">Baths, trims & breed cuts</div></div></div>
+          <div class="feature"><div class="icon">🚚</div><div><strong>Local Delivery</strong><div style="color:var(--muted)">Free over $50 in NYC</div></div></div>
+          <div class="feature"><div class="icon">🩺</div><div><strong>Vet-Backed Food</strong><div style="color:var(--muted)">Nutrition guidance</div></div></div>
+          <div class="feature"><div class="icon">🐶</div><div><strong>Adoption Support</strong><div style="color:var(--muted)">Partnered with local shelters</div></div></div>
+        </div>
+      </div>
+
+      <aside aria-label="hero-visual" style="display:flex;align-items:center;justify-content:center">
+        <div style="width:100%;max-width:420px;background:linear-gradient(180deg,#fff,#fff);border-radius:12px;padding:18px;box-shadow:0 20px 40px rgba(16,24,40,0.06);">
+          <!-- simple illustrative SVG placeholder -->
+          <svg width="100%" height="260" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Happy dog illustration">
+            <rect width="100%" height="100%" fill="#fff" rx="10"/>
+            <g transform="translate(40,20)">
+              <ellipse cx="240" cy="240" rx="180" ry="80" fill="#F6F7FB"/>
+              <circle cx="200" cy="140" r="60" fill="#FFEFE3"/>
+              <circle cx="320" cy="140" r="50" fill="#FFEFE3"/>
+              <circle cx="186" cy="130" r="8" fill="#111"/>
+              <circle cx="314" cy="128" r="8" fill="#111"/>
+              <path d="M185 170 Q245 200 300 170" stroke="#D95F3A" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <rect x="110" y="60" width="260" height="40" rx="10" fill="#FFF6F4" stroke="#FFE6DA"/>
+              <text x="125" y="90" font-size="18" fill="#AA6D52" font-weight="700">Paws & Play</text>
+            </g>
+          </svg>
+        </div>
+      </aside>
+    </main>
+
+    <!-- SERVICES -->
+    <section id="services" class="services">
+      <div class="section-header">
+        <h2>Our Services</h2>
+        <div style="color:var(--muted)">Professional care for dogs, cats & small pets</div>
+      </div>
+
+      <div class="grid">
+        <div class="service-card">
+          <h3>Grooming & Spa</h3>
+          <p>Full-service grooming from experienced stylists — breed cuts, de-shed, nail trims, and luxury spa treatments.</p>
+        </div>
+        <div class="service-card">
+          <h3>Vet Consultations</h3>
+          <p>In-store vaccination clinics and nutrition consultations with our partner veterinarians.</p>
+        </div>
+        <div class="service-card">
+          <h3>Daycare & Boarding</h3>
+          <p>Short-term daycare and safe, cozy boarding options for when you're away from home.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products" class="products">
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <a href="#" class="btn-outline">View All Products</a>
+      </div>
+
+      <div class="grid">
+        <article class="product">
+          <div class="thumb">Premium Dry Food</div>
+          <h4>Grain-Free Salmon Kibble</h4>
+          <p>High-protein, vet-recommended formula for active dogs.</p>
+          <div class="price">$39.99</div>
+        </article>
+
+        <article class="product">
+          <div class="thumb">Interactive Toy</div>
+          <h4>Durable Fetch Ball</h4>
+          <p>Long-lasting rubber toy that keeps pups engaged for hours.</p>
+          <div class="price">$12.50</div>
+        </article>
+
+        <article class="product">
+          <div class="thumb">Cozy Bed</div>
+          <h4>Memory Foam Pet Bed</h4>
+          <p>Orthopedic support for senior pets and small breeds.</p>
+          <div class="price">$69.00</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+      <div class="section-header">
+        <h2>Happy Tails</h2>
+        <div style="color:var(--muted)">Real reviews from our NYC customers</div>
+      </div>
+
+      <div class="grid">
+        <blockquote class="testimonial">
+          <p>"My golden retriever loves Pawfect's grooming team — they took such great care and Max looks amazing!"</p>
+          <div class="attribution">— Sarah L., Manhattan</div>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <p>"Quick local delivery and genuine product recommendations. Best pet shop in NYC!"</p>
+          <div class="attribution">— James R., Brooklyn</div>
+        </blockquote>
+
+        <blockquote class="testimonial">
+          <p>"Found my cat's new favorite food here. Friendly staff and great prices."</p>
+          <div class="attribution">— Priya K., Queens</div>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-label="Contact and location">
+      <div>
+        <div class="section-header">
+          <h2>Contact & Location</h2>
+          <div style="color:var(--muted)">Come visit or get in touch</div>
+        </div>
+
+        <p style="color:var(--muted)">Pawfect Pet Shop NYC<br>123 Lexington Avenue, Manhattan, NY 10016</p>
+        <p style="color:var(--muted)">Mon–Sat: 9 AM – 7 PM | Sun: 10 AM – 5 PM</p>
+        <p style="color:var(--muted)">Phone: (212) 555-7890 • Email: hello@pawfectpetshopnyc.com</p>
+
+        <!-- map placeholder -->
+        <div style="margin-top:12px;border-radius:10px;overflow:hidden;box-shadow:0 8px 24px rgba(16,24,40,0.04)">
+          <div style="width:100%;height:220px;background:linear-gradient(180deg,#F3F6F9,#ECEFF4);display:grid;place-items:center;color:var(--muted)">Map placeholder — embed Google Maps iframe here</div>
+        </div>
+      </div>
+
+      <form aria-label="Contact form" onsubmit="event.preventDefault(); alert('Thanks — your message has been sent (demo).');">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="jane@example.com" required>
+
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" placeholder="(212) 555-0123">
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" placeholder="How can we help you?" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Pawfect Pet Shop NYC • 123 Lexington Avenue, Manhattan • (212) 555-7890
+    </footer>
+  </div>
+
+  <script>
+    // small scripts
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
